@@ -9,79 +9,96 @@
     <div class="app">
       <header>
         <h1>Invoice helper</h1>
-        <p class="lede">
-          Upload the monthly payments PDF. This fills the invoice at 80% of that
-          Payments number. Everything stays on this device. Nothing is sent
-          until you review the invoice in Outlook and press Send.
-        </p>
       </header>
 
-      <div class="layout">
-        <section class="panel">
-          <h2>1. Payments PDF</h2>
+      <div class="chat">
+        <div class="msg assistant" id="intro">
+          <p>
+            Upload Justine’s monthly Payment report. I’ll fill the invoice at
+            80% of the Payment column. The PDF never leaves this device.
+          </p>
+        </div>
+
+        <div class="upload-turn" id="upload-turn">
           <div class="drop" id="drop">
-            <label for="file">Choose the 1-line payments PDF</label>
             <input id="file" type="file" accept="application/pdf" />
-            <p class="file-name" id="file-name"></p>
+            <label for="file">
+              <strong>Choose PDF</strong>
+              <span>or drop it here</span>
+            </label>
           </div>
-          <div class="row-actions">
-            <button type="button" class="ghost" id="use-sample">
+          <p class="sample-row">
+            <button type="button" class="quiet" id="use-sample">
               Try the sample PDF
             </button>
-          </div>
-          <p class="note info" id="extract-note" hidden></p>
-          <p class="error" id="extract-error" hidden></p>
-
-          <label class="field">
-            <span>Payments</span>
-            <input id="payments" type="text" inputmode="decimal" autocomplete="off" placeholder="$0.00" />
-          </label>
-          <p class="math">× 80% (rounded to the nearest cent)</p>
-          <label class="field">
-            <span>Invoice total</span>
-            <input id="total" type="text" inputmode="decimal" autocomplete="off" placeholder="$0.00" />
-          </label>
-          <p class="math" id="recalc-wrap" hidden>
-            <button type="button" class="ghost" id="recalc">Recalculate from Payments</button>
           </p>
+        </div>
 
-          <label class="field">
-            <span>Service month</span>
-            <input id="month" type="month" />
-          </label>
-          <label class="field">
-            <span>Invoice date</span>
-            <input id="date" type="date" />
-          </label>
-        </section>
+        <div class="msg user" id="user-file" hidden>
+          <p id="file-name"></p>
+        </div>
 
-        <section class="panel">
-          <div class="preview-head">
-            <h2>2. Preview</h2>
-            <div class="row-actions">
-              <button type="button" class="primary" id="download" disabled>Download invoice PDF</button>
-              <button type="button" class="secondary" id="outlook" title="Not set up yet — this will never send">
-                Save as Outlook draft
-              </button>
-            </div>
-          </div>
-          <div class="preview-frame" id="preview">
-            <p class="placeholder">The filled invoice will show up here after you add the payments PDF.</p>
-          </div>
-          <div class="outlook-fields">
-            <h3>Outlook draft (next step)</h3>
-            <label class="field">
-              <span>To</span>
-              <input id="outlook-to" type="text" autocomplete="off" />
-            </label>
-            <label class="field">
-              <span>Subject</span>
-              <input id="outlook-subject" type="text" autocomplete="off" />
-            </label>
-            <p class="todo" id="outlook-note"></p>
+        <div class="msg assistant" id="reply" hidden>
+          <p id="reply-text"></p>
+          <p class="extract-note" id="extract-note" hidden></p>
+        </div>
+        <p class="error" id="extract-error" hidden></p>
+
+        <div class="after" id="after" hidden>
+          <div class="preview-frame" id="preview" hidden>
+            <p class="placeholder" id="preview-placeholder">
+              Filling the invoice…
+            </p>
           </div>
           <p class="error" id="fill-error" hidden></p>
-        </section>
+          <div class="actions" id="download-wrap" hidden>
+            <button type="button" class="primary" id="download" disabled>
+              Download invoice PDF
+            </button>
+          </div>
+
+          <details class="fixup" id="fixup">
+            <summary>Something looks wrong?</summary>
+            <label class="field">
+              <span>Payments</span>
+              <input
+                id="payments"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="$0.00"
+              />
+            </label>
+            <p class="math">× 80% (rounded to the nearest cent)</p>
+            <label class="field">
+              <span>Invoice total</span>
+              <input
+                id="total"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="$0.00"
+              />
+            </label>
+            <p class="math" id="recalc-wrap" hidden>
+              <button type="button" class="ghost" id="recalc">
+                Recalculate from Payments
+              </button>
+            </p>
+            <label class="field">
+              <span>Service month</span>
+              <input id="month" type="month" />
+            </label>
+            <label class="field">
+              <span>Invoice date</span>
+              <input id="date" type="date" />
+            </label>
+          </details>
+
+          <p class="start-over-row">
+            <button type="button" class="quiet" id="start-over">Start over</button>
+          </p>
+        </div>
       </div>
     </div>
     <script type="module" src="/src/main.js"></script>
